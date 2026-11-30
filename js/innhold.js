@@ -1,0 +1,185 @@
+/* =====================================================================
+   JULEKALENDER – INNHOLD
+   Dette er den eneste fila du trenger å redigere.
+
+   Hver luke har en tittel og en liste med innholdsblokker.
+   Blokktyper du kan bruke (se eksempler under og i README.md):
+
+     tekst      { type: "tekst", tekst: "…", haandskrift: true/false }
+     bilde      { type: "bilde", src: "assets/01.jpg", tekst: "bildetekst" }
+     galleri    { type: "galleri", bilder: [ { src, tekst }, … ] }
+     video      { type: "video", src: "assets/klipp.mp4", tekst: "…" }
+     lyd        { type: "lyd", src: "assets/melding.m4a", tekst: "…" }
+     spotify    { type: "spotify", url: "https://open.spotify.com/track/…", tekst: "…" }
+     kupong     { type: "kupong", tittel, tekst, gyldig }
+     quiz       { type: "quiz", spoersmaal: [ { spoersmaal, alternativer, riktig } ], belonning: [ blokker ] }
+     hint       { type: "hint", tekst }
+     aktivitet  { type: "aktivitet", tittel, tekst, tid, sted }
+     tidslinje  { type: "tidslinje", punkter: [ { dato, tekst } ] }
+     grunn      { type: "grunn", nummer, tekst }
+
+   Tomme linjer i "tekst" blir nye avsnitt. Bilder legges i mappa assets/.
+   ===================================================================== */
+
+window.KONFIG = {
+  navn: "",                        // Navnet hennes, brukes i hilsenen («God morgen, Navn!»). Tomt = uten navn.
+  aar: 2026,                       // Året kalenderen gjelder for
+  eyebrow: "Advent 2026",          // Liten tekst over tittelen
+  tittel: "Julekalender",          // Hovedtittel
+  undertittel: "24 små overraskelser, én for hver dag frem mot jul.",
+  fra: "Laget med ❤️ til deg",      // Tekst nederst på siden (tom = skjules)
+
+  intro: "alltid",                 // Filmatisk intro: "alltid", "daglig" (én gang per dag) eller "aldri"
+  introtekst: "24 dager med kjærlighet – bare til deg ❤️",   // Teksten i introen (bindestreken deler i to linjer)
+
+  rammer: [                        // Bilder av dere i opplyste rammer over kalenderen (tom liste = skjules)
+    { src: "assets/ramme-oss.jpg", tekst: "Oss" },
+    { src: "assets/ramme-sommeren.jpg", tekst: "Sommeren" },
+    { src: "assets/ramme-forste-tur.jpg", tekst: "Første tur" },
+  ],
+
+  musikk: "assets/musikk.mp3",     // Bakgrunnsmusikk (valgfritt). Knappen vises bare hvis fila finnes.
+  lydEffekter: true,               // Liten klokkelyd når en gave åpnes
+  blandet: true,                   // true = gavene står i tilfeldig (fast) rekkefølge, som en ekte kalender
+};
+
+window.LUKER = {
+
+  1: {
+    tittel: "En invitasjon",
+    ikon: "💌",
+    innhold: [
+      {
+        type: "aktivitet",
+        etikett: "Invitasjon",
+        tittel: "Møt meg på Lagunen",
+        tekst: "Møt meg på Lagunen kl. 6 på onsdag. Vi skal spise på Sumo. Kle deg fint.",
+        tid: "Onsdag kl. 6",
+        sted: "Sumo, Lagunen"
+      },
+      { type: "bilde", src: "assets/01-oss.jpg" }
+    ]
+  },
+
+  2: {
+    tittel: "Husker du?",
+    ikon: "⌚",
+    innhold: [
+      { type: "bilde", src: "assets/02-klokken.jpg", tekst: "Husker du da du fikk prøve klokken min? Du var så fornøyd." }
+    ]
+  },
+
+  3: {
+    tittel: "Husker du?",
+    innhold: [
+      { type: "bilde", src: "assets/eksempel-2.svg", tekst: "Husker du da vi …" },
+      { type: "tekst", tekst: "Skriv et par linjer om hva som skjedde den dagen, og hvorfor du husker det." }
+    ]
+  },
+
+  4: {
+    tittel: "En liten gave",
+    innhold: [
+      {
+        type: "kupong",
+        tittel: "Frokost på senga",
+        tekst: "Innløses en helgemorgen etter eget valg. Kaffe, nystekte rundstykker og ingen klokke.",
+        gyldig: "Gyldig hele 2027"
+      }
+    ]
+  },
+
+  5: {
+    tittel: "Hvor godt kjenner du oss?",
+    innhold: [
+      {
+        type: "quiz",
+        spoersmaal: [
+          {
+            spoersmaal: "Hvor var vi på vår første date?",
+            alternativer: ["På kino", "På kafé", "På tur", "Hjemme hos deg"],
+            riktig: 2                       // nummeret på riktig alternativ, telt fra 1
+          },
+          {
+            spoersmaal: "Hva var det første jeg sa til deg?",
+            alternativer: ["«Hei»", "Noe kleint", "Noe sjarmerende", "Jeg husker ikke"],
+            riktig: 2
+          }
+        ],
+        gratulasjon: "Riktig! Du husker alt. ✨",
+        belonning: [
+          { type: "bilde", src: "assets/eksempel-1.svg", tekst: "Belønningen: et bilde fra den dagen." }
+        ]
+      }
+    ]
+  },
+
+  6: {
+    tittel: "Sangen vår",
+    innhold: [
+      { type: "spotify", url: "https://open.spotify.com/track/2FRnf9qhLbvw8fu4IBXx78", tekst: "Skru opp. Og tenk på meg." }
+    ]
+  },
+
+  7: {
+    tittel: "I kveld gjør vi noe sammen",
+    innhold: [
+      {
+        type: "aktivitet",
+        tittel: "Julemarked og gløgg",
+        tekst: "Kle deg godt. Vi rusler rundt, kjøper noe vi ikke trenger og drikker gløgg til fingrene er varme igjen.",
+        tid: "I kveld kl. 18",
+        sted: "Du får vite det når vi går ut døra"
+      }
+    ]
+  },
+
+  /* Luke 8–24 fylles inn senere. Tomme luker viser «Her kommer det noe snart». */
+  8:  { tittel: "", innhold: [] },
+  9:  { tittel: "", innhold: [] },
+  10: { tittel: "", innhold: [] },
+  11: { tittel: "", innhold: [] },
+  12: { tittel: "", innhold: [] },
+  13: { tittel: "", innhold: [] },
+  14: { tittel: "", innhold: [] },
+  15: { tittel: "", innhold: [] },
+  16: { tittel: "", innhold: [] },
+  17: { tittel: "", innhold: [] },
+  18: { tittel: "", innhold: [] },
+  19: { tittel: "", innhold: [] },
+  20: { tittel: "", innhold: [] },
+  21: { tittel: "", innhold: [] },
+  22: { tittel: "", innhold: [] },
+  23: { tittel: "", innhold: [] },
+  24: { tittel: "", innhold: [] },
+};
+
+/* ---------------------------------------------------------------------
+   FLERE EKSEMPLER (kopier inn i en luke over)
+
+   Flere bilder på én gang:
+   { type: "galleri", bilder: [
+       { src: "assets/tur-1.jpg", tekst: "Fjellet" },
+       { src: "assets/tur-2.jpg", tekst: "Teltet" },
+       { src: "assets/tur-3.jpg", tekst: "Solnedgangen" }
+   ] }
+
+   Video fra telefonen (mp4):
+   { type: "video", src: "assets/klipp.mp4", tekst: "Husker du dette?" }
+
+   Et taleopptak fra deg:
+   { type: "lyd", src: "assets/melding.m4a", tekst: "Trykk play." }
+
+   Tidslinje over året:
+   { type: "tidslinje", punkter: [
+       { dato: "Februar", tekst: "Første melding." },
+       { dato: "Mars", tekst: "Første date." },
+       { dato: "Juli", tekst: "Første ferie sammen." }
+   ] }
+
+   Hint til julegaven:
+   { type: "hint", tekst: "Det er mykt. Det er ikke et plagg. Og det er noe du har nevnt tre ganger." }
+
+   Egen ikon bak luka (ellers velges automatisk):
+   5: { tittel: "…", ikon: "🧁", innhold: [ … ] }
+   --------------------------------------------------------------------- */

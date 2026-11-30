@@ -1,0 +1,5 @@
+# Filer som ikke hører til kalenderen
+*.pptm
+*.pptx
+.DS_Store
+.claude/

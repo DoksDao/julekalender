@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f3f73"/>
+      <stop offset="1" stop-color="#6c1a24"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="160" cy="180" r="2" fill="#fff" opacity=".8"/>
+  <circle cx="620" cy="120" r="1.5" fill="#fff" opacity=".7"/>
+  <circle cx="700" cy="300" r="2" fill="#fff" opacity=".6"/>
+  <circle cx="90" cy="420" r="1.5" fill="#fff" opacity=".7"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="140" fill="#f8dfa0">♥</text>
+  <text x="400" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#f7f0e4">Plassholder</text>
+  <text x="400" y="645" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#f7f0e4" opacity=".75">Bytt ut med et bilde av dere</text>
+</svg>

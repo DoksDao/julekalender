@@ -1,0 +1,667 @@
+/* =====================================================================
+   JULEKALENDER – STIL
+   Palett: dyp julegrønn, burgunder, gull og varm hvit mot en mørkeblå natt.
+   ===================================================================== */
+
+:root {
+  --natt-1: #0b1b3a;
+  --natt-2: #040914;
+  --gull: #e4b45a;
+  --gull-lys: #f8dfa0;
+  --gull-moerk: #a67a2e;
+  --krem: #f7f0e4;
+  --krem-dus: rgba(247, 240, 228, .72);
+  --burgunder: #7a1f2b;
+  --burgunder-lys: #a12b36;
+  --groenn: #14532d;
+  --groenn-lys: #1f6b44;
+  --groenn-moerk: #0d3a20;
+  --sno-1: #eef3fa;
+  --sno-2: #c6d4e6;
+  --glass: rgba(8, 24, 18, .9);
+  --skygge: 0 20px 50px rgba(0, 0, 0, .5);
+  --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --haand: 'Caveat', 'Bradley Hand', cursive;
+  --tekst: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --landsby-h: clamp(190px, 34vh, 420px);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--tekst);
+  color: var(--krem);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(228, 180, 90, .14), transparent 55%),
+    linear-gradient(180deg, #050b1a 0%, var(--natt-1) 45%, #1a2f5a 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+body.modal-aapen { overflow: hidden; }
+
+/* ===== Scenen ===== */
+.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.lag { position: absolute; left: 0; right: 0; will-change: transform; }
+.lag svg { display: block; width: 100%; height: 100%; }
+
+.lag-stjerner {
+  inset: -10%;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 28% 42%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 45% 12%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1px 1px at 63% 30%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1.3px 1.3px at 78% 9%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 88% 38%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 8% 60%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.2px 1.2px at 37% 72%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 70% 66%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 93% 80%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1px 1px at 55% 88%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1px 1px at 20% 92%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 50% 55%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.1px 1.1px at 33% 25%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 82% 58%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.3px 1.3px at 5% 35%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1px 1px at 60% 5%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 96% 20%, rgba(255,255,255,.6), transparent 60%);
+  animation: blunk 7s ease-in-out infinite alternate;
+}
+@keyframes blunk { from { opacity: .55; } to { opacity: 1; } }
+
+.lag-maane { inset: 0; }
+.maane {
+  position: absolute;
+  top: clamp(72px, 11vh, 130px);
+  right: 7%;
+  width: clamp(72px, 12vw, 180px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,.0) 0, rgba(0,0,0,.06) 0) ,
+    radial-gradient(circle at 62% 60%, rgba(120,100,60,.18) 0 9%, transparent 10%),
+    radial-gradient(circle at 36% 66%, rgba(120,100,60,.16) 0 6%, transparent 7%),
+    radial-gradient(circle at 70% 30%, rgba(120,100,60,.14) 0 5%, transparent 6%),
+    radial-gradient(circle at 38% 35%, #fffaea, #f4e6b8 55%, #dcc78f);
+  box-shadow:
+    0 0 30px 8px rgba(255, 242, 200, .35),
+    0 0 90px 30px rgba(255, 236, 180, .16),
+    0 0 220px 80px rgba(255, 230, 170, .07);
+}
+
+.lag-fjell { bottom: clamp(110px, 19vh, 250px); height: clamp(140px, 27vh, 340px); }
+.lag-landsby { bottom: 0; height: var(--landsby-h); }
+.lag-forgrunn { bottom: 0; height: clamp(120px, 24vh, 300px); }
+.lag-forgrunn .tre { position: absolute; bottom: -4px; width: clamp(80px, 15vw, 250px); height: auto; }
+.lag-forgrunn .tre-v { left: -2%; }
+.lag-forgrunn .tre-h { right: -2%; }
+.lag-forgrunn .snofonn { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(28px, 5vh, 60px); }
+
+/* Vinduer tennes etter introen og flakker svakt */
+.vindu-g { opacity: 0; transition: opacity 1.6s ease var(--d, 0s); }
+body.klar .vindu-g { opacity: 1; }
+.vindu { animation: flakke 3.4s ease-in-out infinite alternate; animation-delay: var(--f, 0s); }
+@keyframes flakke { from { opacity: .78; } to { opacity: 1; } }
+.royk { opacity: 0; animation: royk 6s ease-out infinite; animation-delay: var(--d, 0s); }
+body:not(.klar) .royk { animation-play-state: paused; }
+@keyframes royk {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.6); }
+  15%  { opacity: .45; }
+  100% { opacity: 0; transform: translate(14px, -70px) scale(1.8); }
+}
+
+/* Julenissen og Rudolf */
+.slede {
+  position: absolute; top: clamp(100px, 15vh, 190px); left: 0;
+  width: clamp(150px, 24vw, 340px);
+  opacity: 0; pointer-events: none;
+  will-change: transform;
+}
+.slede svg { display: block; width: 100%; height: auto; animation: bob 2.2s ease-in-out infinite alternate; }
+.slede.flyr { opacity: 1; animation: fly 20s linear forwards; }
+@keyframes fly {
+  from { transform: translateX(115vw) translateY(0) rotate(-5deg); }
+  to   { transform: translateX(-70vw) translateY(-7vh) rotate(-5deg); }
+}
+@keyframes bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+.slede .nese { filter: drop-shadow(0 0 3px #ff4b4b) drop-shadow(0 0 6px #ff2b2b); animation: nese 1s ease-in-out infinite alternate; }
+@keyframes nese { from { opacity: .7; } to { opacity: 1; } }
+
+/* Lerret for snø, hjerter, gullstøv og utbrudd */
+#sno, #konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#sno { z-index: 25; }
+#konfetti { z-index: 50; }
+
+/* Lysslynge */
+#lysslynge { position: fixed; top: 0; left: 0; right: 0; height: 84px; z-index: 2; pointer-events: none; overflow: hidden; }
+#lysslynge svg { display: block; }
+.paere { animation: glim 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); filter: drop-shadow(0 0 4px var(--f)) drop-shadow(0 0 12px var(--f)); }
+@keyframes glim { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ===== Intro ===== */
+.intro {
+  position: fixed; inset: 0; z-index: 20;
+  display: grid; place-items: center; text-align: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(6, 14, 30, .80), rgba(2, 6, 14, .95));
+  cursor: pointer;
+  transition: opacity 1.2s ease;
+}
+.intro[hidden] { display: none; }
+.intro.ut { opacity: 0; pointer-events: none; }
+.intro-tekst { max-width: 920px; }
+.intro-linje { display: block; line-height: 1.2; }
+.intro-linje-1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 6.4vw, 4.4rem); }
+.intro-linje-2 { font-family: var(--haand); font-size: clamp(1.8rem, 5.6vw, 3.6rem); margin-top: .25em; }
+.intro .ord {
+  display: inline-block; margin: 0 .14em;
+  opacity: 0; filter: blur(12px); transform: translateY(16px);
+  animation: ordInn 1.3s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.intro-linje-1 .ord {
+  background: linear-gradient(180deg, var(--gull-lys), var(--gull) 55%, var(--gull-moerk));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.intro-linje-2 .ord { color: var(--krem); }
+.intro .ord.hjerte { color: #e25563; -webkit-text-fill-color: #e25563; animation: ordInn 1.3s forwards, bank 1.8s ease-in-out infinite; animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.3s); }
+@keyframes ordInn { to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes bank { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+.intro-hint {
+  position: absolute; left: 0; right: 0; bottom: 9vh; margin: 0;
+  font-family: var(--haand); font-size: 1.45rem; color: rgba(247, 240, 228, .75);
+  opacity: 0; animation: hintInn 1.2s ease 4.6s forwards, pulsHint 2.4s ease-in-out 5.8s infinite;
+}
+@keyframes hintInn { to { opacity: 1; } }
+@keyframes pulsHint { 50% { opacity: .55; } }
+
+/* ===== Toppen av scenen ===== */
+.scene-topp {
+  position: relative; z-index: 3;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+  padding-bottom: var(--landsby-h);
+}
+@media (max-width: 720px) { .scene-topp { padding-bottom: calc(var(--landsby-h) * .78); } }
+.topp { text-align: center; padding: 96px 20px 12px; }
+.eyebrow { margin: 0 0 8px; font-size: .76rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gull); }
+h1 {
+  margin: 0;
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.2rem, 6.6vw, 3.8rem); line-height: 1.08;
+  background: linear-gradient(180deg, var(--gull-lys), var(--gull) 55%, var(--gull-moerk));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(228, 180, 90, .25));
+}
+.undertittel { margin: 12px auto 0; max-width: 520px; color: var(--krem-dus); font-size: 1.02rem; line-height: 1.5; }
+.hilsen { margin: 16px auto 0; max-width: 620px; font-family: var(--haand); font-size: clamp(1.35rem, 4.2vw, 1.85rem); line-height: 1.3; color: var(--krem); text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.pil {
+  margin: 16px auto 0; display: inline-block;
+  font: 600 .86rem var(--tekst); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gull-lys); background: rgba(8, 20, 40, .45);
+  border: 1px solid rgba(228, 180, 90, .55); border-radius: 999px;
+  padding: 10px 18px; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.pil:hover { background: rgba(228, 180, 90, .18); transform: translateY(-2px); }
+
+/* Bilderammer */
+.rammer { position: relative; margin-top: 18px; }
+.rammer[hidden] { display: none; }
+.rammer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(184, 147, 80, .7) 15%, rgba(184, 147, 80, .7) 85%, transparent);
+}
+.rammer-rad {
+  display: flex; gap: 26px; justify-content: center;
+  padding: 10px 24px 30px;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.rammer-rad::-webkit-scrollbar { display: none; }
+@media (max-width: 720px) { .rammer-rad { justify-content: flex-start; padding-left: 28px; padding-right: 28px; } }
+.ramme {
+  position: relative; flex: 0 0 auto;
+  width: clamp(130px, 20vw, 180px);
+  padding-top: 30px;
+  background: none; border: 0; cursor: pointer; color: inherit; font: inherit;
+  scroll-snap-align: center;
+  transform: rotate(var(--vri, 0deg));
+  transition: transform .4s ease;
+}
+.ramme:hover { transform: rotate(0deg) translateY(-4px) scale(1.03); }
+.ramme .snor {
+  position: absolute; top: 7px; left: 50%; width: 2px; height: 24px;
+  background: #b89350; transform-origin: top center;
+}
+.ramme .snor.v { transform: translateX(-1px) rotate(28deg); }
+.ramme .snor.h { transform: translateX(-1px) rotate(-28deg); }
+.ramme .lys {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  width: 160%; height: 90%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 218, 150, .32), rgba(255, 218, 150, .06) 45%, transparent 70%);
+  pointer-events: none;
+}
+.ramme figure {
+  position: relative; margin: 0; padding: 9px;
+  background: linear-gradient(135deg, #f6dd92, #b8862b 40%, #f1cf7a 62%, #9c6f22);
+  border-radius: 4px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .28);
+}
+.ramme figure::before {
+  content: ""; position: absolute; inset: 4px; border-radius: 3px;
+  border: 1.5px solid rgba(90, 60, 10, .55); pointer-events: none;
+}
+.ramme img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 3px solid #2a1c08; background: #0b1a33; }
+.ramme .ramme-tekst { margin-top: 8px; font-family: var(--haand); font-size: 1.25rem; color: var(--gull-lys); text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+
+/* ===== Snøbakken med gavene ===== */
+.kalender { position: relative; z-index: 3; }
+.snoekant { display: block; width: 100%; height: clamp(34px, 5vw, 60px); fill: var(--sno-1); filter: drop-shadow(0 -8px 18px rgba(255, 255, 255, .22)); }
+.snoebakke {
+  position: relative;
+  background: linear-gradient(180deg, var(--sno-1) 0%, #dfe8f3 28%, var(--sno-2) 100%);
+  padding: 6px 14px 60px;
+  margin-top: -1px;
+}
+.snoebakke::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 22%, rgba(255,255,255,.95), transparent 70%),
+    radial-gradient(1.5px 1.5px at 32% 58%, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(1.2px 1.2px at 57% 34%, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(1.5px 1.5px at 77% 72%, rgba(255,255,255,.95), transparent 70%),
+    radial-gradient(1.2px 1.2px at 91% 18%, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(1.2px 1.2px at 44% 86%, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(1.5px 1.5px at 18% 80%, rgba(255,255,255,.9), transparent 70%);
+  animation: glitre 4s ease-in-out infinite alternate;
+}
+@keyframes glitre { from { opacity: .4; } to { opacity: 1; } }
+
+.luker {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 10px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 2px 10px;
+}
+@media (max-width: 359px) { .luker { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 720px) { .luker { grid-template-columns: repeat(6, 1fr); gap: 30px 22px; padding: 30px 10px 20px; } }
+
+/* ===== Gavene ===== */
+.gave {
+  position: relative;
+  aspect-ratio: 1 / 1.1;
+  background: none; border: 0; padding: 0; margin: 0;
+  color: inherit; font: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+}
+body.klar .gave { animation: dukkOpp .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes dukkOpp { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
+.gave:focus-visible { outline: 3px solid var(--burgunder-lys); outline-offset: 4px; border-radius: 12px; }
+
+.gave-indre {
+  position: absolute; inset: 0;
+  transform: rotate(var(--vri, 0deg)) scale(var(--skala, 1));
+}
+.gave.rist .gave-indre { animation: rist .45s ease; }
+@keyframes rist {
+  0%, 100% { transform: rotate(var(--vri, 0deg)) scale(var(--skala, 1)) translateX(0); }
+  20% { transform: rotate(var(--vri, 0deg)) scale(var(--skala, 1)) translateX(-6px); }
+  40% { transform: rotate(var(--vri, 0deg)) scale(var(--skala, 1)) translateX(6px); }
+  60% { transform: rotate(var(--vri, 0deg)) scale(var(--skala, 1)) translateX(-4px); }
+  80% { transform: rotate(var(--vri, 0deg)) scale(var(--skala, 1)) translateX(4px); }
+}
+
+/* Innpakningspapir */
+.gave-indre[data-tema="groenn"] {
+  --papir: radial-gradient(circle, rgba(244, 212, 128, .7) 1.3px, transparent 2px) 0 0/11px 11px, linear-gradient(135deg, #1f6b44, #0f4a2d 60%, #0b3a22);
+  --papir-lokk: radial-gradient(circle, rgba(244, 212, 128, .7) 1.3px, transparent 2px) 0 0/11px 11px, linear-gradient(135deg, #2a7d52, #16573a);
+  --papir-topp: #2f8a5a;
+  --baand: linear-gradient(90deg, #a87a2a, #f3d98b 45%, #c9962f);
+  --baand-moerk: #a67a2e;
+}
+.gave-indre[data-tema="burgunder"] {
+  --papir: repeating-linear-gradient(45deg, rgba(255, 255, 255, .07) 0 5px, transparent 5px 13px), linear-gradient(135deg, #a12b36, #6c1a24 60%, #561219);
+  --papir-lokk: repeating-linear-gradient(45deg, rgba(255, 255, 255, .07) 0 5px, transparent 5px 13px), linear-gradient(135deg, #b4323e, #7a1f2b);
+  --papir-topp: #c03a46;
+  --baand: linear-gradient(90deg, #a87a2a, #f3d98b 45%, #c9962f);
+  --baand-moerk: #a67a2e;
+}
+.gave-indre[data-tema="krem"] {
+  --papir: repeating-linear-gradient(135deg, #f8f1e4 0 9px, #c33c48 9px 14px);
+  --papir-lokk: repeating-linear-gradient(135deg, #fbf5ea 0 9px, #d0434f 9px 14px);
+  --papir-topp: #fdf8ee;
+  --baand: linear-gradient(90deg, #0f4a2d, #2f8a5a 45%, #14532d);
+  --baand-moerk: #0d3a20;
+}
+.gave-indre[data-tema="gull"] {
+  --papir: linear-gradient(135deg, #f6dd92, #c9962f 45%, #f1cf7a 70%, #a87a2a);
+  --papir-lokk: linear-gradient(135deg, #fbe8ad, #d6a63f 45%, #f6dd92 70%, #b8862b);
+  --papir-topp: #fff1c6;
+  --baand: linear-gradient(90deg, #6c1a24, #b4323e 45%, #7a1f2b);
+  --baand-moerk: #561219;
+}
+
+.gave-skygge {
+  position: absolute; left: 4%; right: 4%; bottom: -1%; height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(20, 40, 80, .42), rgba(20, 40, 80, .12) 55%, transparent 72%);
+}
+.gave-eske {
+  position: absolute; left: 10%; right: 10%; top: 38%; bottom: 5%;
+  border-radius: 5px;
+  background: var(--papir);
+  box-shadow:
+    inset -10px 0 18px rgba(0, 0, 0, .28),
+    inset 8px 0 14px rgba(255, 255, 255, .08),
+    0 12px 22px rgba(10, 25, 55, .35);
+  overflow: hidden;
+}
+.gave-eske::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 17%;
+  transform: translateX(-50%);
+  background: var(--baand);
+  box-shadow: 0 0 8px rgba(0, 0, 0, .18), inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
+.tall {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  width: 48%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fff4cf, #e4b45a 48%, #a67a2e);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .4), inset 0 -3px 5px rgba(0, 0, 0, .22), inset 0 2px 3px rgba(255, 255, 255, .55);
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(.95rem, 4.3vw, 1.75rem); line-height: 1;
+  color: #4a2e08; text-shadow: 0 1px 0 rgba(255, 255, 255, .4);
+}
+@media (min-width: 720px) { .tall { font-size: clamp(1.2rem, 2.1vw, 1.9rem); } }
+.laas {
+  position: absolute; left: 7%; top: 7%;
+  color: rgba(255, 255, 255, .9); line-height: 0; display: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6));
+}
+.nedtelling {
+  position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%);
+  display: none; white-space: nowrap;
+  font-size: clamp(.52rem, 1.9vw, .7rem); font-weight: 700; letter-spacing: .06em;
+  color: #fff; background: rgba(8, 20, 40, .6);
+  padding: 2px 8px; border-radius: 999px;
+}
+@media (min-width: 720px) { .nedtelling { font-size: .66rem; } }
+.gave.laast .laas, .gave.laast .nedtelling { display: block; }
+.gave.laast .gave-eske, .gave.laast .gave-lokk { filter: saturate(.45) brightness(.72); }
+
+.gave-lokk {
+  position: absolute; left: 5%; right: 5%; top: 30%; height: 12%;
+  border-radius: 5px 5px 3px 3px;
+  background: var(--papir-lokk);
+  box-shadow: 0 8px 14px rgba(10, 25, 55, .4), inset 0 -4px 8px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.2);
+  transform-origin: 18% 100%;
+  transition: transform .95s cubic-bezier(.45, 0, .2, 1), filter .5s;
+  z-index: 3;
+}
+.gave-lokk::before {       /* lokkets overside, sett litt ovenfra */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 75%;
+  background: var(--papir-lokk);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  filter: brightness(1.25);
+  border-radius: 4px 4px 0 0;
+}
+.gave-lokk::after {        /* båndet over lokkets forside */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 15.5%;
+  transform: translateX(-50%);
+  background: var(--baand);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
+.sloyfe {
+  position: absolute; left: 50%; bottom: 160%;
+  width: 46%; height: 190%;
+  transform: translateX(-50%);
+  transition: transform .45s ease-in, opacity .4s ease-in;
+  z-index: 2;
+}
+.sloyfe::before, .sloyfe::after {
+  content: ""; position: absolute; bottom: 0; width: 50%; height: 72%;
+  background: var(--baand);
+  border-radius: 55% 55% 45% 45% / 70% 70% 35% 35%;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .1), inset -4px -4px 8px rgba(0, 0, 0, .22);
+}
+.sloyfe::before { left: 2%; transform: rotate(-24deg); transform-origin: 100% 100%; }
+.sloyfe::after  { right: 2%; transform: rotate(24deg); transform-origin: 0 100%; }
+.sloyfe .knute {
+  position: absolute; left: 50%; bottom: -4%; width: 26%; height: 36%;
+  transform: translateX(-50%); border-radius: 30%;
+  background: var(--baand-moerk); z-index: 2;
+  box-shadow: 0 1px 3px rgba(0,0,0,.35);
+}
+
+/* Innsiden: lys og ikon som stiger opp når gaven åpnes */
+.gave-inne {
+  position: absolute; left: 12%; right: 12%; top: 16%; height: 44%;
+  display: grid; place-items: end center;
+  opacity: 0; transition: opacity .6s ease .45s;
+  z-index: 2; pointer-events: none;
+}
+.gave-inne .glod {
+  position: absolute; inset: -30% -20% 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 224, 150, .85), rgba(255, 204, 110, .3) 45%, transparent 70%);
+}
+.gave-inne .straaler {
+  position: absolute; left: 50%; top: 100%; width: 260%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(255, 230, 160, 0) 0 9deg, rgba(255, 230, 160, .22) 9deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 0, rgba(0,0,0,.6) 30%, transparent 62%);
+  mask: radial-gradient(circle, #000 0, rgba(0,0,0,.6) 30%, transparent 62%);
+  animation: snurr 22s linear infinite;
+}
+@keyframes snurr { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.gave-inne .ikon {
+  position: relative; font-size: clamp(1.4rem, 5vw, 2.4rem); line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 224, 150, .9));
+  transform: translateY(60%) scale(.4); opacity: 0;
+  transition: transform .8s cubic-bezier(.2, .9, .3, 1.3) .55s, opacity .5s ease .55s;
+}
+@media (min-width: 720px) { .gave-inne .ikon { font-size: clamp(1.5rem, 2.4vw, 2.3rem); } }
+
+/* Åpnet gave */
+.gave.aapnet .sloyfe { transform: translateX(-50%) scale(.1) rotate(30deg); opacity: 0; }
+.gave.aapnet .gave-lokk { transform: translate(-10%, -92%) rotate(-17deg); transition-delay: .2s; }
+.gave.aapnet .gave-inne { opacity: 1; }
+.gave.aapnet .gave-inne .ikon { transform: translateY(0) scale(1); opacity: 1; }
+@media (hover: hover) {
+  .gave:not(.laast):not(.aapnet):hover .gave-lokk { transform: translateY(-14%) rotate(-3deg); }
+  .gave:not(.laast):not(.aapnet):hover .sloyfe { transform: translateX(-50%) scale(1.06); }
+}
+
+/* Dagens gave lyser ekstra */
+.gave.i-dag .gave-indre::before {
+  content: ""; position: absolute; left: -12%; right: -12%; top: 2%; bottom: -4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 215, 120, .7), rgba(255, 215, 120, .22) 45%, transparent 72%);
+  animation: aura 2.4s ease-in-out infinite;
+  z-index: 0;
+}
+@keyframes aura { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
+
+/* ===== Bunn og kontroller ===== */
+.bunn { text-align: center; padding: 26px 20px 30px; font-family: var(--haand); font-size: 1.4rem; color: var(--burgunder); }
+.kontroller { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: flex; gap: 10px; }
+.rund-knapp {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(228, 180, 90, .6);
+  background: var(--glass); color: var(--gull-lys);
+  font-size: 1.3rem; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  transition: background .2s, color .2s, transform .2s;
+}
+.rund-knapp:hover { transform: translateY(-2px); }
+.rund-knapp[aria-pressed="true"] { background: var(--gull); color: #2a1a05; }
+.testmodus {
+  position: fixed; bottom: 22px; left: 14px; z-index: 30;
+  font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+  padding: 6px 10px; border-radius: 999px;
+  background: rgba(161, 43, 54, .92); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .3);
+}
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: 28px;
+  transform: translate(-50%, 20px);
+  z-index: 60;
+  background: var(--glass); color: var(--krem);
+  border: 1px solid rgba(228, 180, 90, .55);
+  padding: 12px 18px; border-radius: 999px;
+  font-size: .98rem; text-align: center;
+  max-width: calc(100vw - 32px);
+  box-shadow: var(--skygge);
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+.toast.vis { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== Modal ===== */
+.modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 14px; }
+.modal[hidden] { display: none; }
+.modal-bak {
+  position: absolute; inset: 0;
+  background: rgba(2, 6, 14, .72);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  animation: tone .3s;
+}
+@keyframes tone { from { opacity: 0; } }
+.modal-kort {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  background: linear-gradient(180deg, rgba(14, 40, 28, .96), rgba(6, 18, 12, .98));
+  border: 1px solid rgba(228, 180, 90, .55);
+  border-radius: 22px;
+  padding: 32px 24px 34px;
+  box-shadow: var(--skygge), 0 0 90px rgba(228, 180, 90, .16);
+  animation: kortInn .55s cubic-bezier(.2, .9, .25, 1.1);
+  -webkit-overflow-scrolling: touch;
+}
+.modal-kort::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 140px; height: 5px; border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, var(--burgunder), var(--gull-lys), var(--burgunder));
+}
+@keyframes kortInn { from { opacity: 0; transform: translateY(30px) scale(.96); } to { opacity: 1; transform: none; } }
+.lukk {
+  position: absolute; top: 12px; right: 12px;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .06); color: var(--krem);
+  font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.lukk:hover { background: rgba(255, 255, 255, .12); }
+.modal-dag { margin: 0; font-size: .76rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gull); }
+.modal-kort h2 {
+  margin: 6px 36px 20px 0;
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.2;
+  color: var(--krem);
+}
+
+/* Innholdsblokker */
+.blokk { margin: 0 0 24px; }
+.blokk:last-child { margin-bottom: 0; }
+.blokk-tekst p { margin: 0 0 .9em; font-size: 1.08rem; line-height: 1.7; color: var(--krem); }
+.blokk-tekst p:last-child { margin-bottom: 0; }
+.blokk-tekst.haandskrift p { font-family: var(--haand); font-size: 1.7rem; line-height: 1.35; }
+.bildetekst { margin: 10px 0 0; text-align: center; font-family: var(--haand); font-size: 1.35rem; color: var(--krem-dus); }
+
+.polaroid {
+  display: block; width: min(100%, 420px); margin: 8px auto;
+  background: #fdfbf7; padding: 12px 12px 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+  transform: rotate(var(--rot, -1.5deg));
+  color: #2a2117;
+}
+.polaroid img { display: block; width: 100%; max-height: 62vh; object-fit: cover; background: #eee; }
+.polaroid figcaption { font-family: var(--haand); font-size: 1.5rem; text-align: center; padding: 12px 4px 2px; color: #3a2d20; }
+.galleri { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.galleri .polaroid { width: min(100%, 280px); margin: 0; }
+.galleri .polaroid:nth-child(even) { --rot: 2deg; }
+
+.kupong {
+  position: relative; text-align: center;
+  border: 2px dashed rgba(248, 223, 160, .85); border-radius: 16px;
+  padding: 24px 22px 20px;
+  background: linear-gradient(135deg, rgba(161, 43, 54, .92), rgba(108, 26, 36, .96));
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .25);
+}
+.etikett { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gull-lys); }
+.kupong h3 { margin: 10px 0 8px; font-family: var(--display); font-weight: 500; font-size: 1.7rem; color: #fff; }
+.kupong p { margin: 0; color: rgba(255, 255, 255, .92); line-height: 1.55; }
+.kupong .gyldig { margin-top: 14px; font-family: var(--haand); font-size: 1.3rem; color: var(--gull-lys); }
+
+.quiz .spm { margin: 0 0 16px; }
+.quiz .spm p { margin: 0 0 10px; font-weight: 600; font-size: 1.05rem; line-height: 1.45; }
+.quiz .alt { display: grid; gap: 8px; }
+.quiz button {
+  text-align: left; padding: 11px 14px; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06);
+  color: var(--krem); font: inherit; font-size: 1rem; cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.quiz button:hover:not([disabled]) { background: rgba(255, 255, 255, .11); }
+.quiz button.riktig { background: rgba(47, 122, 82, .6); border-color: #8ef0ac; }
+.quiz button.feil { background: rgba(161, 43, 54, .55); border-color: #ff8a8a; animation: ristKnapp .4s; }
+@keyframes ristKnapp { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.quiz button[disabled] { cursor: default; opacity: .8; }
+.quiz .status { margin: 4px 0 0; font-family: var(--haand); font-size: 1.4rem; color: var(--gull-lys); min-height: 1em; }
+.quiz .belonning { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(228, 180, 90, .35); animation: kortInn .5s; }
+
+.hint {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 18px; border-radius: 16px;
+  background: rgba(228, 180, 90, .08); border: 1px solid rgba(228, 180, 90, .35);
+}
+.hint .ikon { font-size: 1.9rem; line-height: 1; }
+.hint p { margin: 6px 0 0; font-style: italic; line-height: 1.6; font-size: 1.05rem; }
+
+.aktivitet { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); }
+.aktivitet .hode { padding: 12px 20px; background: linear-gradient(90deg, var(--burgunder-lys), var(--burgunder)); font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gull-lys); }
+.aktivitet .kropp { padding: 18px 20px 20px; }
+.aktivitet h3 { margin: 0 0 8px; font-family: var(--display); font-size: 1.6rem; font-weight: 500; line-height: 1.2; }
+.aktivitet p { margin: 0 0 .6em; line-height: 1.6; color: var(--krem-dus); }
+.aktivitet .detaljer { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: .95rem; }
+.aktivitet .detaljer span { padding: 6px 12px; border-radius: 999px; background: rgba(228, 180, 90, .12); border: 1px solid rgba(228, 180, 90, .3); }
+
+.tidslinje { list-style: none; margin: 0; padding: 4px 0 0 22px; border-left: 2px solid rgba(228, 180, 90, .4); }
+.tidslinje li { position: relative; margin: 0 0 18px; }
+.tidslinje li:last-child { margin-bottom: 0; }
+.tidslinje li::before { content: ""; position: absolute; left: -29px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--gull); box-shadow: 0 0 10px rgba(228, 180, 90, .7); }
+.tidslinje .dato { font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gull); }
+.tidslinje p { margin: 4px 0 0; line-height: 1.55; }
+
+.grunn { text-align: center; padding: 26px 18px; border-radius: 18px; background: radial-gradient(circle at 50% 0%, rgba(228, 180, 90, .16), transparent 70%); }
+.grunn .hjerte { font-size: 2.2rem; margin: 10px 0 6px; filter: drop-shadow(0 0 12px rgba(199, 59, 71, .6)); }
+.grunn p { margin: 0; font-family: var(--haand); font-size: 1.95rem; line-height: 1.3; color: var(--krem); }
+
+.blokk-spotify iframe { display: block; width: 100%; border: 0; border-radius: 14px; }
+.blokk-video video { display: block; width: 100%; max-height: 70vh; border-radius: 14px; background: #000; }
+.blokk-lyd audio { display: block; width: 100%; }
+
+.tom { text-align: center; padding: 30px 10px; color: var(--krem-dus); }
+.tom .ikon { font-size: 2.6rem; }
+.tom p { margin: 8px 0 0; font-family: var(--haand); font-size: 1.5rem; }
+
+/* Mindre bevegelse */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .gave { opacity: 1; }
+  .vindu-g { opacity: 1; }
+}

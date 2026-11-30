@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#071226">
+  <title>Julekalender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stil.css?v=3">
+</head>
+<body>
+
+  <!-- Scenen: faste lag som beveger seg med parallax -->
+  <div class="scene" aria-hidden="true">
+    <div class="lag lag-stjerner" data-dybde="0.04"></div>
+    <div class="lag lag-maane" data-dybde="0.08"><div class="maane"></div></div>
+    <div class="slede" id="slede"></div>
+    <div class="lag lag-fjell" data-dybde="0.16" id="lag-fjell"></div>
+    <div class="lag lag-landsby" data-dybde="0.3" id="lag-landsby"></div>
+    <div class="lag lag-forgrunn" data-dybde="0.48" id="lag-forgrunn"></div>
+  </div>
+
+  <canvas id="sno" aria-hidden="true"></canvas>
+  <canvas id="konfetti" aria-hidden="true"></canvas>
+  <div id="lysslynge" aria-hidden="true"></div>
+
+  <!-- Filmatisk intro -->
+  <div id="intro" class="intro" hidden>
+    <div class="intro-tekst" id="intro-tekst"></div>
+    <p class="intro-hint">Trykk for å åpne</p>
+  </div>
+
+  <section class="scene-topp">
+    <header class="topp">
+      <p class="eyebrow" id="eyebrow">Advent 2026</p>
+      <h1 id="tittel">Julekalender</h1>
+      <p class="undertittel" id="undertittel"></p>
+      <p class="hilsen" id="hilsen"></p>
+      <button class="pil" id="til-gavene" type="button">Se gavene ↓</button>
+    </header>
+
+    <!-- Opplyste bilderammer -->
+    <div class="rammer" id="rammer" hidden>
+      <div class="rammer-rad" id="rammer-rad"></div>
+    </div>
+  </section>
+
+  <main class="kalender">
+    <svg class="snoekant" viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,60 L0,36 C140,10 260,54 420,30 C560,10 700,50 860,28 C1000,10 1120,46 1280,26 C1400,12 1500,40 1600,22 L1600,60 Z"/>
+    </svg>
+    <div class="snoebakke">
+      <section class="luker" id="luker" aria-label="Gaver"></section>
+      <footer class="bunn"><p id="fra"></p></footer>
+    </div>
+  </main>
+
+  <div class="kontroller">
+    <button id="musikk-knapp" class="rund-knapp" type="button" hidden aria-pressed="false" title="Musikk av/på">♫</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-bak" data-lukk></div>
+    <article class="modal-kort" role="dialog" aria-modal="true" aria-labelledby="modal-tittel">
+      <button class="lukk" type="button" data-lukk aria-label="Lukk">×</button>
+      <p class="modal-dag" id="modal-dag"></p>
+      <h2 id="modal-tittel"></h2>
+      <div id="modal-innhold" class="modal-innhold"></div>
+    </article>
+  </div>
+
+  <audio id="musikk" loop preload="none"></audio>
+
+  <script src="js/innhold.js?v=7"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
