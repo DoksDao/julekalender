@@ -69,6 +69,60 @@ window.LUKER = {
     ]
   },
 
+  /* Luke 3–24 fylles inn etter hvert. Tomme luker viser «Her kommer det noe snart». */
+  3:  { tittel: "", innhold: [] },
+  4:  { tittel: "", innhold: [] },
+  5:  { tittel: "", innhold: [] },
+  6:  { tittel: "", innhold: [] },
+  7:  { tittel: "", innhold: [] },
+  8:  { tittel: "", innhold: [] },
+  9:  { tittel: "", innhold: [] },
+  10: { tittel: "", innhold: [] },
+  11: { tittel: "", innhold: [] },
+  12: { tittel: "", innhold: [] },
+  13: { tittel: "", innhold: [] },
+  14: { tittel: "", innhold: [] },
+  15: { tittel: "", innhold: [] },
+  16: { tittel: "", innhold: [] },
+  17: { tittel: "", innhold: [] },
+  18: { tittel: "", innhold: [] },
+  19: { tittel: "", innhold: [] },
+  20: { tittel: "", innhold: [] },
+  21: { tittel: "", innhold: [] },
+  22: { tittel: "", innhold: [] },
+  23: { tittel: "", innhold: [] },
+  24: { tittel: "", innhold: [] },
+};
+
+/* ---------------------------------------------------------------------
+   FLERE EKSEMPLER (kopier inn i en luke over)
+
+   Flere bilder på én gang:
+   { type: "galleri", bilder: [
+       { src: "assets/tur-1.jpg", tekst: "Fjellet" },
+       { src: "assets/tur-2.jpg", tekst: "Teltet" },
+       { src: "assets/tur-3.jpg", tekst: "Solnedgangen" }
+   ] }
+
+   Video fra telefonen (mp4):
+   { type: "video", src: "assets/klipp.mp4", tekst: "Husker du dette?" }
+
+   Et taleopptak fra deg:
+   { type: "lyd", src: "assets/melding.m4a", tekst: "Trykk play." }
+
+   Tidslinje over året:
+   { type: "tidslinje", punkter: [
+       { dato: "Februar", tekst: "Første melding." },
+       { dato: "Mars", tekst: "Første date." },
+       { dato: "Juli", tekst: "Første ferie sammen." }
+   ] }
+
+   Hint til julegaven:
+   { type: "hint", tekst: "Det er mykt. Det er ikke et plagg. Og det er noe du har nevnt tre ganger." }
+
+
+   Hele luker du kan kopiere (bilde, kupong, quiz, Spotify, aktivitet):
+
   3: {
     tittel: "Husker du?",
     innhold: [
@@ -133,52 +187,6 @@ window.LUKER = {
       }
     ]
   },
-
-  /* Luke 8–24 fylles inn senere. Tomme luker viser «Her kommer det noe snart». */
-  8:  { tittel: "", innhold: [] },
-  9:  { tittel: "", innhold: [] },
-  10: { tittel: "", innhold: [] },
-  11: { tittel: "", innhold: [] },
-  12: { tittel: "", innhold: [] },
-  13: { tittel: "", innhold: [] },
-  14: { tittel: "", innhold: [] },
-  15: { tittel: "", innhold: [] },
-  16: { tittel: "", innhold: [] },
-  17: { tittel: "", innhold: [] },
-  18: { tittel: "", innhold: [] },
-  19: { tittel: "", innhold: [] },
-  20: { tittel: "", innhold: [] },
-  21: { tittel: "", innhold: [] },
-  22: { tittel: "", innhold: [] },
-  23: { tittel: "", innhold: [] },
-  24: { tittel: "", innhold: [] },
-};
-
-/* ---------------------------------------------------------------------
-   FLERE EKSEMPLER (kopier inn i en luke over)
-
-   Flere bilder på én gang:
-   { type: "galleri", bilder: [
-       { src: "assets/tur-1.jpg", tekst: "Fjellet" },
-       { src: "assets/tur-2.jpg", tekst: "Teltet" },
-       { src: "assets/tur-3.jpg", tekst: "Solnedgangen" }
-   ] }
-
-   Video fra telefonen (mp4):
-   { type: "video", src: "assets/klipp.mp4", tekst: "Husker du dette?" }
-
-   Et taleopptak fra deg:
-   { type: "lyd", src: "assets/melding.m4a", tekst: "Trykk play." }
-
-   Tidslinje over året:
-   { type: "tidslinje", punkter: [
-       { dato: "Februar", tekst: "Første melding." },
-       { dato: "Mars", tekst: "Første date." },
-       { dato: "Juli", tekst: "Første ferie sammen." }
-   ] }
-
-   Hint til julegaven:
-   { type: "hint", tekst: "Det er mykt. Det er ikke et plagg. Og det er noe du har nevnt tre ganger." }
 
    Egen ikon bak luka (ellers velges automatisk):
    5: { tittel: "…", ikon: "🧁", innhold: [ … ] }
