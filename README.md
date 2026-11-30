@@ -98,28 +98,18 @@ python3 -m http.server 8123
 
 Testmodus bruker et eget minne, så det påvirker ikke hva hun ser.
 
-## Legge ut på GitHub Pages
+## Publisering
 
-1. Lag et nytt repo på github.com (det må være offentlig for gratis Pages).
-2. I prosjektmappa:
+Siden ligger på GitHub Pages: **https://doksdao.github.io/julekalender/**
+Repoet er `DoksDao/julekalender`, og Pages bygger fra grenen `main`.
 
-```bash
-git init
-```
+Oppdatere innhold: rediger `js/innhold.js` (og legg eventuelle nye bilder i `assets/`), så:
 
 ```bash
-git add . && git commit -m "Julekalender"
+git add . && git commit -m "Luke 12" && git push
 ```
 
-```bash
-git branch -M main && git remote add origin https://github.com/BRUKERNAVN/REPONAVN.git && git push -u origin main
-```
-
-3. På GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, velg `main` og `/ (root)`. Lagre.
-4. Etter et minutt ligger siden på `https://BRUKERNAVN.github.io/REPONAVN/`.
-
-Oppdatere innhold senere: rediger `js/innhold.js`, så `git add . && git commit -m "Luke 12" && git push`. Endringen er live innen et par minutter.
-Siden ber søkemotorer om å ikke indeksere den, men alle med lenka kan se den.
+Endringen er live innen et par minutter. Siden ber søkemotorer om å ikke indeksere den, men alle med lenka kan se den.
 
 ## Slik virker låsen
 
