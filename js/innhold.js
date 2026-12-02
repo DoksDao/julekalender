@@ -70,7 +70,13 @@ window.LUKER = {
   },
 
   /* Luke 3–24 fylles inn etter hvert. Tomme luker viser «Her kommer det noe snart». */
-  3:  { tittel: "", innhold: [] },
+  3: {
+    tittel: "Selv med lue",
+    ikon: "❤️",
+    innhold: [
+      { type: "bilde", src: "assets/03-lue.jpg", tekst: "Jeg elsker deg, selv med lue." }
+    ]
+  },
   4:  { tittel: "", innhold: [] },
   5:  { tittel: "", innhold: [] },
   6:  { tittel: "", innhold: [] },
