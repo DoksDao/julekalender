@@ -78,7 +78,7 @@ window.LUKER = {
     ]
   },
   4: {
-    tittel: "Hvis du er glad",
+    tittel: "Din effekt på meg",
     ikon: "💻",
     innhold: [
       { type: "bilde", src: "assets/04-sumo.jpg" },
