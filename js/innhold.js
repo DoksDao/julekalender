@@ -22,7 +22,7 @@
    ===================================================================== */
 
 window.KONFIG = {
-  navn: "",                        // Navnet hennes, brukes i hilsenen («God morgen, Navn!»). Tomt = uten navn.
+  navn: "Victoria",                // Navnet hennes, brukes i hilsenen («God morgen, Navn!»). Tomt = uten navn.
   aar: 2026,                       // Året kalenderen gjelder for
   eyebrow: "Advent 2026",          // Liten tekst over tittelen
   tittel: "Julekalender",          // Hovedtittel
