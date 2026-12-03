@@ -163,7 +163,7 @@
   const TEMAER = ['groenn', 'burgunder', 'krem', 'groenn', 'burgunder'];
   const STANDARD_IKON = {
     tekst: '💌', bilde: '📷', galleri: '🖼️', video: '🎬', lyd: '🎧', spotify: '🎵',
-    kupong: '🎟️', quiz: '❓', hint: '🎁', aktivitet: '🎄', tidslinje: '📜', grunn: '❤️'
+    kupong: '🎟️', quiz: '❓', hint: '🎁', aktivitet: '🎄', tidslinje: '📜', grunn: '❤️', kode: '💻'
   };
   const LAAS_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
 
@@ -307,6 +307,18 @@
 
   function bildetekst(b) { return b.tekst ? el('p', { class: 'bildetekst' }, b.tekst) : null; }
 
+  // Enkel fargelegging av kode: strenger, nøkkelord og // kommentarer
+  function fargeleggLinje(linje) {
+    const esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    const i = linje.indexOf('//');
+    const kode = i >= 0 ? linje.slice(0, i) : linje;
+    const kom = i >= 0 ? linje.slice(i) : '';
+    const ut = esc(kode).replace(/("[^"]*"|'[^']*')|\b(if|else|return|true|false|const|let|var|function|while|for)\b/g, function (m, str, nok) {
+      return str ? '<span class="k-str">' + str + '</span>' : '<span class="k-nok">' + nok + '</span>';
+    });
+    return ut + (kom ? '<span class="k-kom">' + esc(kom) + '</span>' : '');
+  }
+
   const RENDERERE = {
     tekst: function (b) { return el('div', { class: 'blokk blokk-tekst' + (b.haandskrift ? ' haandskrift' : '') }, avsnitt(b.tekst)); },
     bilde: function (b) { return el('div', { class: 'blokk blokk-bilde' }, polaroid(b)); },
@@ -356,6 +368,14 @@
         el('div', { class: 'etikett' }, b.etikett || (b.nummer ? 'Grunn nr. ' + b.nummer : 'Én grunn til at jeg er glad i deg')),
         el('div', { class: 'hjerte' }, '❤️'),
         el('p', {}, b.tekst || ''));
+    },
+    kode: function (b) {
+      const linjer = Array.isArray(b.linjer) ? b.linjer : String(b.kode || '').replace(/^\n+|\n+$/g, '').split('\n');
+      return el('div', { class: 'blokk blokk-kode' },
+        el('div', { class: 'kode' },
+          el('div', { class: 'kode-topp' }, el('span'), el('span'), el('span'), b.fil ? el('em', {}, b.fil) : null),
+          el('pre', {}, el('code', { html: linjer.map(fargeleggLinje).join('\n') }))),
+        bildetekst(b));
     },
     quiz: lagQuiz
   };

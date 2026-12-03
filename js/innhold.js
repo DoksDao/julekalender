@@ -77,7 +77,26 @@ window.LUKER = {
       { type: "bilde", src: "assets/03-lue.jpg", tekst: "Jeg elsker deg, selv med lue." }
     ]
   },
-  4:  { tittel: "", innhold: [] },
+  4: {
+    tittel: "Hvis du er glad",
+    ikon: "💻",
+    innhold: [
+      { type: "bilde", src: "assets/04-sumo.jpg" },
+      {
+        type: "kode",
+        fil: "andreas.js",
+        kode: `
+// Slik fungerer jeg, forklart i kode:
+if (victoria == "glad") {
+  jeg = "glad";      // alltid
+} else {
+  jeg = "lei meg";   // til du smiler igjen
+}
+`,
+        tekst: "Det er hele koden. Ingen unntak. ❤️"
+      }
+    ]
+  },
   5:  { tittel: "", innhold: [] },
   6:  { tittel: "", innhold: [] },
   7:  { tittel: "", innhold: [] },

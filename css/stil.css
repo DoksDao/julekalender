@@ -647,6 +647,22 @@ body.klar .gave { animation: dukkOpp .8s cubic-bezier(.2, .8, .2, 1) both; anima
 .grunn .hjerte { font-size: 2.2rem; margin: 10px 0 6px; filter: drop-shadow(0 0 12px rgba(199, 59, 71, .6)); }
 .grunn p { margin: 0; font-family: var(--haand); font-size: 1.95rem; line-height: 1.3; color: var(--krem); }
 
+.kode {
+  border-radius: 16px; overflow: hidden;
+  background: #061024; border: 1px solid rgba(228, 180, 90, .28);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.kode-topp { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: rgba(255, 255, 255, .05); border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.kode-topp span { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 2px rgba(0, 0, 0, .3); }
+.kode-topp span:nth-child(2) { background: #febc2e; }
+.kode-topp span:nth-child(3) { background: #28c840; }
+.kode-topp em { margin-left: auto; font-style: normal; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .74rem; letter-spacing: .04em; color: var(--krem-dus); }
+.kode pre { margin: 0; padding: 18px 18px 20px; overflow-x: auto; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: clamp(.78rem, 2.7vw, .95rem); line-height: 1.7; color: var(--krem); tab-size: 2; }
+.kode .k-nok { color: var(--gull-lys); font-weight: 700; }
+.kode .k-str { color: #a7e0b0; }
+.kode .k-kom { color: rgba(247, 240, 228, .5); font-style: italic; }
+@media (max-width: 480px) { .kode pre { padding: 14px 12px 16px; } }
+
 .blokk-spotify iframe { display: block; width: 100%; border: 0; border-radius: 14px; }
 .blokk-video video { display: block; width: 100%; max-height: 70vh; border-radius: 14px; background: #000; }
 .blokk-lyd audio { display: block; width: 100%; }
