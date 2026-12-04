@@ -97,7 +97,13 @@ if (victoria == "glad") {
       }
     ]
   },
-  5:  { tittel: "", innhold: [] },
+  5: {
+    tittel: "Fin uansett",
+    ikon: "🧣",
+    innhold: [
+      { type: "bilde", src: "assets/05-snorr.jpg", tekst: "Synes du er fin, til og med når du har snørr på nesen." }
+    ]
+  },
   6:  { tittel: "", innhold: [] },
   7:  { tittel: "", innhold: [] },
   8:  { tittel: "", innhold: [] },
