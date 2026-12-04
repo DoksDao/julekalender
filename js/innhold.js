@@ -104,7 +104,13 @@ if (victoria == "glad") {
       { type: "bilde", src: "assets/05-snorr.jpg", tekst: "Synes du er fin, til og med når du har snørr på nesen." }
     ]
   },
-  6:  { tittel: "", innhold: [] },
+  6: {
+    tittel: "Hundeslipp på Torpo",
+    ikon: "🐕",
+    innhold: [
+      { type: "video", src: "assets/06-hundeslipp.mp4", plakat: "assets/06-hundeslipp-plakat.jpg", tekst: "Tb til hundeslipp på Torpo 🐾" }
+    ]
+  },
   7:  { tittel: "", innhold: [] },
   8:  { tittel: "", innhold: [] },
   9:  { tittel: "", innhold: [] },
