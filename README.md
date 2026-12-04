@@ -77,6 +77,7 @@ sips -s format jpeg -Z 1600 IMG_1234.HEIC --out assets/03-hytta.jpg
 
 - Video bør være mp4 og helst under 20 MB. GitHub nekter filer over 100 MB.
 - Taleopptak fra iPhone (Taleopptak-appen) er m4a og kan brukes direkte.
+- Video: iPhone-videoer (HEVC .MOV) må gjøres om til H.264 .mp4 for å spille overalt. `ffmpeg` er ikke installert, og `swiftc` er ødelagt på maskinen, så det ligger en liten konverterer i `verktoy/` (utenfor git): `verktoy/komprimer INN.MOV assets/NN-navn.mp4 2800000 1280` gir 720p på ca. 0,35 MB per sekund. Plakatbilde: `qlmanage -t -s 1280 -o /tmp INN.MOV` og deretter `sips -s format jpeg` på png-fila. Bygg på nytt om nødvendig: `clang -fobjc-arc -O2 -framework Foundation -framework AVFoundation -framework CoreMedia -framework CoreVideo verktoy/komprimer.m -o verktoy/komprimer`.
 - Bakgrunnsmusikk: legg en fil på `assets/musikk.mp3`. Musikknappen nederst til høyre vises bare når fila finnes.
 
 ## Teste lokalt
