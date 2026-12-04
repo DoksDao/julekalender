@@ -382,8 +382,140 @@
 
   function lagBlokk(b) {
     const r = b && RENDERERE[b.type];
-    if (r) return r(b);
-    return el('div', { class: 'blokk blokk-tekst' }, el('p', {}, 'Ukjent innholdstype: ' + (b && b.type)));
+    const node = r ? r(b) : el('div', { class: 'blokk blokk-tekst' }, el('p', {}, 'Ukjent innholdstype: ' + (b && b.type)));
+    if (b && b.skrap) skrapelodd(node, b.skrap);
+    return node;
+  }
+
+  /* ---------- Skrapelodd: gullfolie over innholdet som gnis bort ---------- */
+  function skrapelodd(blokk, opt) {
+    const o = typeof opt === 'object' ? opt : {};
+    const tekst = typeof opt === 'string' ? opt : (o.tekst || 'Skrap her');
+    const under = o.under || 'Gni bort gullet med fingeren';
+    const andel = o.andel || 0.55;
+    // Legg folien over selve mediet (video/bilde), ikke over bildeteksten
+    const maal = blokk.querySelector('video, .polaroid, iframe, audio') || blokk;
+    const wrap = el('div', { class: 'skrap' });
+    maal.parentNode.insertBefore(wrap, maal);
+    wrap.append(maal);
+    const c = el('canvas', { class: 'skrap-lag', role: 'button', tabindex: '0', 'aria-label': tekst + '. ' + under + ', eller trykk Enter for å avsløre.' });
+    wrap.append(c);
+    const ctx = c.getContext('2d');
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let w = 0, h = 0, begynt = false, ferdig = false, nede = false, sist = null, teller = 0;
+
+    function tegnFolie() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#b8882f'); g.addColorStop(0.22, '#f3d98b'); g.addColorStop(0.48, '#c9962f');
+      g.addColorStop(0.72, '#f8dfa0'); g.addColorStop(1, '#a67a2e');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      // Børstet struktur
+      for (let i = 0; i < 220; i++) {
+        ctx.globalAlpha = 0.05 + frø(i) * 0.09;
+        ctx.fillStyle = i % 2 ? '#fff8e6' : '#6b4a12';
+        ctx.fillRect(frø(i * 7 + 1) * w - 40, frø(i * 3 + 2) * h, 40 + frø(i + 5) * 160, 1 + frø(i + 9) * 1.5);
+      }
+      // Glitter
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < 70; i++) {
+        const x = frø(i * 11 + 3) * w, y = frø(i * 13 + 4) * h, r = 1.5 + frø(i + 6) * 3.5;
+        ctx.fillStyle = 'rgba(255, 250, 230, ' + (0.35 + frø(i + 8) * 0.5) + ')';
+        ctx.beginPath();
+        ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r);
+        ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.fill();
+      }
+      // Tekst
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const stor = Math.max(20, Math.min(34, w / 10)), liten = Math.max(13, Math.min(17, w / 20));
+      ctx.font = '700 ' + stor + 'px "Playfair Display", Georgia, serif';
+      ctx.fillStyle = 'rgba(255, 246, 220, .55)'; ctx.fillText(tekst, w / 2, h / 2 - 11);
+      ctx.fillStyle = 'rgba(74, 48, 8, .9)'; ctx.fillText(tekst, w / 2, h / 2 - 13);
+      ctx.font = '600 ' + liten + 'px Nunito, system-ui, sans-serif';
+      ctx.fillStyle = 'rgba(74, 48, 8, .78)'; ctx.fillText(under, w / 2, h / 2 + 16);
+      // En stor glitterstjerne over teksten (tegnet, så den ser lik ut overalt)
+      const sx = w / 2, sy = h / 2 - 13 - stor * 1.25, sr = stor * 0.7;
+      ctx.fillStyle = 'rgba(255, 250, 230, .92)';
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - sr); ctx.quadraticCurveTo(sx, sy, sx + sr, sy); ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
+      ctx.quadraticCurveTo(sx, sy, sx - sr, sy); ctx.quadraticCurveTo(sx, sy, sx, sy - sr); ctx.fill();
+    }
+
+    function tilpass() {
+      const r = wrap.getBoundingClientRect();
+      if (r.width < 10 || r.height < 10) return;
+      if (begynt) return;                 // ikke slett det hun har skrapt
+      w = r.width; h = r.height;
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      tegnFolie();
+    }
+
+    function pos(e) {
+      const r = c.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (w / r.width), y: (e.clientY - r.top) * (h / r.height) };
+    }
+
+    function skrap(a, b) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(36, w / 9);
+      ctx.strokeStyle = '#000';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+
+    function andelBorte() {
+      const m = document.createElement('canvas');
+      m.width = 40; m.height = Math.max(8, Math.round(40 * h / w));
+      const mc = m.getContext('2d');
+      mc.drawImage(c, 0, 0, m.width, m.height);
+      const d = mc.getImageData(0, 0, m.width, m.height).data;
+      let borte = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i] < 110) borte++;
+      return borte / (d.length / 4);
+    }
+
+    function avsloer() {
+      if (ferdig) return;
+      ferdig = true;
+      c.classList.add('ferdig');
+      c.removeAttribute('tabindex');
+      setTimeout(function () { c.remove(); }, 900);
+      const v = wrap.querySelector('video');
+      if (v) v.play().catch(function () {});
+      utbrudd(wrap);
+    }
+
+    c.addEventListener('pointerdown', function (e) {
+      if (ferdig) return;
+      e.preventDefault();
+      try { c.setPointerCapture(e.pointerId); } catch (x) {}
+      nede = true; begynt = true; sist = pos(e);
+      skrap(sist, sist);
+    });
+    c.addEventListener('pointermove', function (e) {
+      if (!nede || ferdig) return;
+      e.preventDefault();
+      const n = pos(e);
+      skrap(sist, n); sist = n;
+      if (++teller % 12 === 0 && andelBorte() >= andel) avsloer();
+    });
+    function slipp() {
+      if (!nede) return;
+      nede = false;
+      if (!ferdig && andelBorte() >= andel) avsloer();
+    }
+    c.addEventListener('pointerup', slipp);
+    c.addEventListener('pointercancel', slipp);
+    c.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); avsloer(); }
+    });
+
+    if (window.ResizeObserver) new ResizeObserver(tilpass).observe(wrap);
+    requestAnimationFrame(tilpass);
+    const v = maal.tagName === 'VIDEO' ? maal : null;
+    if (v) v.addEventListener('loadedmetadata', function () { requestAnimationFrame(tilpass); });
   }
 
   function lagQuiz(b) {

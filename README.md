@@ -58,6 +58,7 @@ En luke kan ha så mange blokker du vil. Tomme linjer i `tekst` blir nye avsnitt
 | `aktivitet` | `tittel`, `tekst`, `tid`, `sted` | noe dere skal gjøre sammen |
 | `tidslinje` | `punkter: [{ dato, tekst }]` | minner i rekkefølge |
 | `grunn` | `nummer`, `tekst` | «grunn nr. X til at jeg er glad i deg» |
+| *(valg)* `skrap: true` | på `video` eller `bilde` | gullfolie («skrapelodd») over mediet som gnis bort med fingeren; `skrap: { tekst, under, andel }` for egen tekst |
 | `kode` | `kode` (flerlinjet tekst i backticks), `fil`, `tekst` | kodeboks med farger, f.eks. en if-setning |
 
 Eksempler på alle typene ligger nederst i `js/innhold.js`.

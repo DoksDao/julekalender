@@ -108,7 +108,8 @@ if (victoria == "glad") {
     tittel: "Hundeslipp på Torpo",
     ikon: "🐕",
     innhold: [
-      { type: "video", src: "assets/06-hundeslipp.mp4", plakat: "assets/06-hundeslipp-plakat.jpg", tekst: "Tb til hundeslipp på Torpo 🐾" }
+      { type: "video", src: "assets/06-hundeslipp.mp4", plakat: "assets/06-hundeslipp-plakat.jpg", tekst: "Tb til hundeslipp på Torpo 🐾",
+        skrap: true }   // Skrapelodd: gullfolie hun gnir bort før videoen spiller. Kan også settes på bilder.
     ]
   },
   7:  { tittel: "", innhold: [] },
