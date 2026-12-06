@@ -127,7 +127,22 @@ if (victoria == "glad") {
       }
     ]
   },
-  8:  { tittel: "", innhold: [] },
+  8: {
+    tittel: "Middagskupong",
+    ikon: "🍽️",
+    innhold: [
+      {
+        type: "kupong",
+        id: "middag",
+        loesInn: true,
+        etikett: "Kupong",
+        tittel: "Middag laget av meg",
+        tekst: "Jeg lager middag til deg, fra start til slutt.",
+        gyldig: "Gyldig når du vil ❤️",
+        etterTekst: "Vis denne til meg, så setter vi av en kveld. 🍽️"
+      }
+    ]
+  },
   9:  { tittel: "", innhold: [] },
   10: { tittel: "", innhold: [] },
   11: { tittel: "", innhold: [] },
