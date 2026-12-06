@@ -82,7 +82,7 @@
 
   /* ---------- Lagring ---------- */
   function lagerNoekkel() { return 'julekalender-' + AAR + (TEST || TESTDATO ? '-test' : ''); }
-  if (params.has('nullstill')) { try { localStorage.removeItem(lagerNoekkel()); } catch (e) {} }
+  if (params.has('nullstill')) { try { localStorage.removeItem(lagerNoekkel()); localStorage.removeItem(lagerNoekkel() + '-kuponger'); } catch (e) {} }
   let aapnet = new Set();
   try { aapnet = new Set(JSON.parse(localStorage.getItem(lagerNoekkel()) || '[]')); } catch (e) {}
   function lagre() { try { localStorage.setItem(lagerNoekkel(), JSON.stringify([...aapnet])); } catch (e) {} }
@@ -337,11 +337,13 @@
         bildetekst(b));
     },
     kupong: function (b) {
-      return el('div', { class: 'blokk kupong' },
+      const k = el('div', { class: 'blokk kupong' },
         el('div', { class: 'etikett' }, b.etikett || 'Kupong'),
         el('h3', {}, b.tittel || ''),
         b.tekst ? el('p', {}, b.tekst) : null,
         b.gyldig ? el('div', { class: 'gyldig' }, b.gyldig) : null);
+      if (b.loesInn) kupongLoesInn(k, b);
+      return k;
     },
     hint: function (b) {
       return el('div', { class: 'blokk hint' },
@@ -379,6 +381,58 @@
     },
     quiz: lagQuiz
   };
+
+  /* ---------- Kupong som kan løses inn (stemples og huskes på enheten) ---------- */
+  function kuponger() {
+    try { return JSON.parse(localStorage.getItem(lagerNoekkel() + '-kuponger') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function lagreKupong(id, ms) {
+    const alle = kuponger(); alle[id] = ms;
+    try { localStorage.setItem(lagerNoekkel() + '-kuponger', JSON.stringify(alle)); } catch (e) {}
+  }
+  function stempelTid(ms) {
+    const d = new Date(ms);
+    const dato = new Intl.DateTimeFormat('nb-NO', { timeZone: 'Europe/Oslo', day: 'numeric', month: 'long' }).format(d);
+    const tid = new Intl.DateTimeFormat('nb-NO', { timeZone: 'Europe/Oslo', hour: '2-digit', minute: '2-digit', hour12: false }).format(d).replace('.', ':');
+    return dato + ' kl. ' + tid;
+  }
+
+  function kupongLoesInn(k, b) {
+    const id = String(b.id || b.tittel || 'kupong');
+    const knappTekst = b.knapp || 'Løs inn kupongen';
+    const bunn = el('div', { class: 'kupong-bunn' });
+    k.append(bunn);
+
+    function vis(ms, ny) {
+      k.classList.add('losnet');
+      bunn.replaceChildren(
+        el('div', { class: 'stempel' + (ny ? ' ny' : '') },
+          el('span', { class: 'st-hoved' }, 'Løst inn'),
+          el('span', { class: 'st-tid' }, stempelTid(ms))),
+        el('p', { class: 'kupong-etter' }, b.etterTekst || 'Vis denne til meg, så setter vi av tid. 💆'));
+    }
+
+    const lagret = kuponger()[id];
+    if (lagret) { vis(lagret, false); return; }
+
+    const knapp = el('button', { type: 'button', class: 'loes-inn' }, knappTekst);
+    let angre = 0;
+    knapp.addEventListener('click', function () {
+      if (!knapp.classList.contains('sikker')) {      // første trykk: be om bekreftelse, så hun ikke løser inn ved et uhell
+        knapp.classList.add('sikker');
+        knapp.textContent = 'Sikker? Trykk én gang til';
+        angre = setTimeout(function () { knapp.classList.remove('sikker'); knapp.textContent = knappTekst; }, 4000);
+        return;
+      }
+      clearTimeout(angre);
+      const na = Date.now();
+      lagreKupong(id, na);
+      vis(na, true);
+      klokkelyd();
+      utbrudd(bunn.querySelector('.stempel'));
+    });
+    bunn.append(knapp);
+  }
 
   function lagBlokk(b) {
     const r = b && RENDERERE[b.type];

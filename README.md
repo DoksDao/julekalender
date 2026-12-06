@@ -52,7 +52,7 @@ En luke kan ha så mange blokker du vil. Tomme linjer i `tekst` blir nye avsnitt
 | `video` | `src`, `tekst`, `plakat` | klipp fra telefonen (mp4) |
 | `lyd` | `src`, `tekst` | taleopptak (m4a/mp3) |
 | `spotify` | `url`, `tekst` | sang, album eller spilleliste |
-| `kupong` | `tittel`, `tekst`, `gyldig` | gavekort |
+| `kupong` | `tittel`, `tekst`, `gyldig`, `loesInn: true`, `id`, `knapp`, `etterTekst` | gavekort. Med `loesInn: true` får den en «Løs inn»-knapp (må trykkes to ganger) som stempler kupongen med dato og klokkeslett. Det huskes på hennes enhet. Du får ikke beskjed, så hun viser deg kupongen. `?nullstill=1` gjør den ubrukt igjen |
 | `quiz` | `spoersmaal: [{ spoersmaal, alternativer, riktig }]`, `belonning`, `gratulasjon` | spørsmål, med belønning når alt er riktig. `riktig` telles fra 1. |
 | `hint` | `tekst` | hint til julegaven |
 | `aktivitet` | `tittel`, `tekst`, `tid`, `sted` | noe dere skal gjøre sammen |

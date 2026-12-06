@@ -11,7 +11,7 @@
      video      { type: "video", src: "assets/klipp.mp4", tekst: "…" }
      lyd        { type: "lyd", src: "assets/melding.m4a", tekst: "…" }
      spotify    { type: "spotify", url: "https://open.spotify.com/track/…", tekst: "…" }
-     kupong     { type: "kupong", tittel, tekst, gyldig }
+     kupong     { type: "kupong", tittel, tekst, gyldig, loesInn: true, id }   (loesInn gir knapp som stempler den)
      quiz       { type: "quiz", spoersmaal: [ { spoersmaal, alternativer, riktig } ], belonning: [ blokker ] }
      hint       { type: "hint", tekst }
      aktivitet  { type: "aktivitet", tittel, tekst, tid, sted }
@@ -112,7 +112,21 @@ if (victoria == "glad") {
         skrap: true }   // Skrapelodd: gullfolie hun gnir bort før videoen spiller. Kan også settes på bilder.
     ]
   },
-  7:  { tittel: "", innhold: [] },
+  7: {
+    tittel: "Massasjekupong",
+    ikon: "💆",
+    innhold: [
+      {
+        type: "kupong",
+        id: "massasje",          // navn som husker at den er løst inn
+        loesInn: true,           // gir en «Løs inn»-knapp som stempler kupongen
+        etikett: "Kupong",
+        tittel: "20 minutters massasje",
+        tekst: "Jeg masserer deg i 20 minutter. Du velger tid og sted.",
+        gyldig: "Gyldig når du vil ❤️"
+      }
+    ]
+  },
   8:  { tittel: "", innhold: [] },
   9:  { tittel: "", innhold: [] },
   10: { tittel: "", innhold: [] },
