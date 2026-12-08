@@ -150,7 +150,13 @@ if (victoria == "glad") {
       { type: "bilde", src: "assets/09-noflex.jpg", tekst: "Du er heldig som har en kjæreste med six (eight?) pack." }
     ]
   },
-  10: { tittel: "", innhold: [] },
+  10: {
+    tittel: "Et fint par",
+    ikon: "🥂",
+    innhold: [
+      { type: "bilde", src: "assets/10-fint-par.jpg", tekst: "Synes vi er et fint par." }
+    ]
+  },
   11: { tittel: "", innhold: [] },
   12: { tittel: "", innhold: [] },
   13: { tittel: "", innhold: [] },
