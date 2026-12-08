@@ -291,9 +291,16 @@
 
   /* ---------- Innholdsblokker ---------- */
   function polaroid(b) {
-    return el('figure', { class: 'polaroid', style: b.vri != null ? '--rot:' + b.vri + 'deg' : null },
-      el('img', { src: b.src, alt: b.alt || b.tekst || '', loading: 'lazy' }),
-      b.tekst ? el('figcaption', {}, b.tekst) : null);
+    const fig = el('figure', { class: 'polaroid', style: b.vri != null ? '--rot:' + b.vri + 'deg' : null });
+    fig.append(el('img', {
+      onload: function (e) {   // høye bilder (f.eks. snaps) får smalere ramme, så ingenting kuttes
+        const i = e.target, forhold = i.naturalWidth / i.naturalHeight;
+        if (forhold < 0.7) { fig.classList.add('hoy'); fig.style.setProperty('--forhold', forhold); }
+      },
+      src: b.src, alt: b.alt || b.tekst || '', loading: 'lazy'
+    }));
+    if (b.tekst) fig.append(el('figcaption', {}, b.tekst));
+    return fig;
   }
 
   function spotifyEmbed(url) {

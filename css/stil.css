@@ -586,6 +586,8 @@ body.klar .gave { animation: dukkOpp .8s cubic-bezier(.2, .8, .2, 1) both; anima
   color: #2a2117;
 }
 .polaroid img { display: block; width: 100%; max-height: 62vh; object-fit: cover; background: #eee; }
+.polaroid.hoy { width: min(100%, 420px, calc(68vh * var(--forhold) + 24px)); }
+.polaroid.hoy img { max-height: none; height: auto; }
 .polaroid figcaption { font-family: var(--haand); font-size: 1.5rem; text-align: center; padding: 12px 4px 2px; color: #3a2d20; }
 .galleri { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
 .galleri .polaroid { width: min(100%, 280px); margin: 0; }

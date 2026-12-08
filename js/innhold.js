@@ -143,7 +143,13 @@ if (victoria == "glad") {
       }
     ]
   },
-  9:  { tittel: "", innhold: [] },
+  9: {
+    tittel: "Noflex",
+    ikon: "💪",
+    innhold: [
+      { type: "bilde", src: "assets/09-noflex.jpg", tekst: "Du er heldig som har en kjæreste med six (eight?) pack." }
+    ]
+  },
   10: { tittel: "", innhold: [] },
   11: { tittel: "", innhold: [] },
   12: { tittel: "", innhold: [] },
