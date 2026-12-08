@@ -157,7 +157,37 @@ if (victoria == "glad") {
       { type: "bilde", src: "assets/10-fint-par.jpg", tekst: "Synes vi er et fint par." }
     ]
   },
-  11: { tittel: "", innhold: [] },
+  11: {
+    tittel: "Fjellets dronning",
+    ikon: "🐄",
+    innhold: [
+      { type: "bilde", src: "assets/11-fjelltur.jpg" },
+      { type: "tekst", dikt: true, tekst: `Der kommer fjellets dronning
+med støvler, sekk og stil.
+Du smiler som en proff, men tenker:
+«Sa han virkelig en mil?»
+
+Kua står og furter,
+den hadde pyntet seg
+med nye brune flekker,
+men alle ser på deg.
+
+T-skjorta har fått fri i dag,
+den vaier som et flagg,
+og mobilen ligger klar i handa
+til bilder, snap og tagg.
+
+Så tar du deg til magen,
+og magen sier: «Hei!
+Nok frisk luft for i dag nå,
+hvor er lunsjen til meg?»
+
+Folk reiser langt for utsikt,
+de strever dag og natt.
+Jeg ga blaffen i fjellet,
+jeg så bare på min skatt. ❤️` }
+    ]
+  },
   12: { tittel: "", innhold: [] },
   13: { tittel: "", innhold: [] },
   14: { tittel: "", innhold: [] },

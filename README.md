@@ -47,6 +47,7 @@ En luke kan ha så mange blokker du vil. Tomme linjer i `tekst` blir nye avsnitt
 | type | felter | brukes til |
 |---|---|---|
 | `tekst` | `tekst`, `haandskrift` (true/false) | brev, små tekster |
+| *(valg)* `dikt: true` | på `tekst` | midtstilt håndskrift, tom linje mellom versene |
 | `bilde` | `src`, `tekst` | ett bilde i polaroid-ramme |
 | `galleri` | `bilder: [{ src, tekst }, …]` | flere bilder |
 | `video` | `src`, `tekst`, `plakat` | klipp fra telefonen (mp4) |

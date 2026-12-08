@@ -327,7 +327,7 @@
   }
 
   const RENDERERE = {
-    tekst: function (b) { return el('div', { class: 'blokk blokk-tekst' + (b.haandskrift ? ' haandskrift' : '') }, avsnitt(b.tekst)); },
+    tekst: function (b) { return el('div', { class: 'blokk blokk-tekst' + (b.haandskrift ? ' haandskrift' : '') + (b.dikt ? ' dikt' : '') }, avsnitt(b.tekst)); },
     bilde: function (b) { return el('div', { class: 'blokk blokk-bilde' }, polaroid(b)); },
     galleri: function (b) { return el('div', { class: 'blokk galleri' }, (b.bilder || []).map(polaroid)); },
     video: function (b) {
