@@ -188,7 +188,37 @@ Jeg ga blaffen i fjellet,
 jeg så bare på min skatt. ❤️` }
     ]
   },
-  12: { tittel: "", innhold: [] },
+  12: {
+    tittel: "Litt sommer i desember",
+    ikon: "☀️",
+    innhold: [
+      { type: "bilde", src: "assets/12-sommer.jpg" },
+      { type: "tekst", dikt: true, tekst: `Det er desember ute,
+og mørkt og surt og kaldt,
+så her får du litt sommer,
+jeg har tatt vare på alt:
+
+Den hvite duken på bordet,
+en bolle med salat,
+og sola som blir hengende,
+som om den vil ha mat.
+
+En reiste seg for tidlig
+med tallerkener i hand.
+Nå skjønner han at oppvasken
+er hans. Stakkars mann!
+
+Og du bak store briller,
+så sommerfin og brun,
+lik en filmstjerne på ferie
+på et grønt lite tun.
+
+Så når vinteren biter
+i nesetipp og kinn,
+så lukk igjen øynene
+og slipp litt sommer inn. ☀️` }
+    ]
+  },
   13: { tittel: "", innhold: [] },
   14: { tittel: "", innhold: [] },
   15: { tittel: "", innhold: [] },
