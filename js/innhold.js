@@ -219,7 +219,17 @@ så lukk igjen øynene
 og slipp litt sommer inn. ☀️` }
     ]
   },
-  13: { tittel: "", innhold: [] },
+  13: {
+    tittel: "Små øyeblikk",
+    ikon: "📸",
+    innhold: [
+      { type: "galleri", bilder: [
+        { src: "assets/13-gynge.jpg", alt: "Du i lufta på en gynge" },
+        { src: "assets/13-blaatt-lys.jpg", alt: "Oss to i blått lys" },
+        { src: "assets/13-tur.jpg", alt: "Du på tur i kveldslyset" }
+      ] }
+    ]
+  },
   14: { tittel: "", innhold: [] },
   15: { tittel: "", innhold: [] },
   16: { tittel: "", innhold: [] },
