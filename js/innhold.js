@@ -224,9 +224,9 @@ og slipp litt sommer inn. ☀️` }
     ikon: "📸",
     innhold: [
       { type: "galleri", bilder: [
-        { src: "assets/13-gynge.jpg", alt: "Du i lufta på en gynge" },
-        { src: "assets/13-blaatt-lys.jpg", alt: "Oss to i blått lys" },
-        { src: "assets/13-tur.jpg", alt: "Du på tur i kveldslyset" }
+        { src: "assets/13-gynge.jpg", alt: "Du i lufta på en gynge", tekst: "Du er så leken og søt." },
+        { src: "assets/13-blaatt-lys.jpg", alt: "Oss to i blått lys", tekst: "Elsker deg ❤️" },
+        { src: "assets/13-tur.jpg", alt: "Du på tur i kveldslyset", tekst: "Tb til mannen som satt og så på deg." }
       ] }
     ]
   },
