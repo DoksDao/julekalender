@@ -247,7 +247,13 @@ og slipp litt sommer inn. ☀️` }
       }
     ]
   },
-  15: { tittel: "", innhold: [] },
+  15: {
+    tittel: "Gratis sushi",
+    ikon: "🍣",
+    innhold: [
+      { type: "bilde", src: "assets/15-sushi.jpg", tekst: "TB til da vi fikk gratis sushi 🍣" }
+    ]
+  },
   16: { tittel: "", innhold: [] },
   17: { tittel: "", innhold: [] },
   18: { tittel: "", innhold: [] },

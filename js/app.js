@@ -293,9 +293,9 @@
   function polaroid(b) {
     const fig = el('figure', { class: 'polaroid', style: b.vri != null ? '--rot:' + b.vri + 'deg' : null });
     fig.append(el('img', {
-      onload: function (e) {   // høye bilder (f.eks. snaps) får smalere ramme, så ingenting kuttes
+      onload: function (e) {   // stående bilder får ramme etter høyden, så ingenting kuttes på lave skjermer
         const i = e.target, forhold = i.naturalWidth / i.naturalHeight;
-        if (forhold < 0.7) { fig.classList.add('hoy'); fig.style.setProperty('--forhold', forhold); }
+        if (forhold < 0.8) { fig.classList.add('hoy'); fig.style.setProperty('--forhold', forhold); }
       },
       src: b.src, alt: b.alt || b.tekst || '', loading: 'lazy'
     }));
