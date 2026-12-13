@@ -230,7 +230,23 @@ og slipp litt sommer inn. ☀️` }
       ] }
     ]
   },
-  14: { tittel: "", innhold: [] },
+  14: {
+    tittel: "Filmkveld",
+    ikon: "🍿",
+    innhold: [
+      { type: "bilde", src: "assets/14-filmkveld.jpg" },
+      {
+        type: "kupong",
+        id: "filmkveld",
+        loesInn: true,
+        etikett: "Kupong",
+        tittel: "Filmkveld med godgutten",
+        tekst: "Du velger film.",
+        gyldig: "Gyldig når du vil ❤️",
+        etterTekst: "Vis denne til meg, så setter vi av en kveld. 🍿"
+      }
+    ]
+  },
   15: { tittel: "", innhold: [] },
   16: { tittel: "", innhold: [] },
   17: { tittel: "", innhold: [] },
