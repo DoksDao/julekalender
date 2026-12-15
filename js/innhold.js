@@ -261,7 +261,13 @@ og slipp litt sommer inn. ☀️` }
       { type: "bilde", src: "assets/16-alt.jpg", tekst: "Du er mitt alt ❤️" }
     ]
   },
-  17: { tittel: "", innhold: [] },
+  17: {
+    tittel: "Heldig deg",
+    ikon: "😎",
+    innhold: [
+      { type: "bilde", src: "assets/17-tough.jpg", tekst: "Du er heldig som har en så tøff mann." }
+    ]
+  },
   18: { tittel: "", innhold: [] },
   19: { tittel: "", innhold: [] },
   20: { tittel: "", innhold: [] },
