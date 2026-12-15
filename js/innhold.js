@@ -254,7 +254,13 @@ og slipp litt sommer inn. ☀️` }
       { type: "bilde", src: "assets/15-sushi.jpg", tekst: "TB til da vi fikk gratis sushi 🍣" }
     ]
   },
-  16: { tittel: "", innhold: [] },
+  16: {
+    tittel: "Mitt alt",
+    ikon: "❤️",
+    innhold: [
+      { type: "bilde", src: "assets/16-alt.jpg", tekst: "Du er mitt alt ❤️" }
+    ]
+  },
   17: { tittel: "", innhold: [] },
   18: { tittel: "", innhold: [] },
   19: { tittel: "", innhold: [] },
