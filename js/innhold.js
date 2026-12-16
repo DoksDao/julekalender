@@ -268,7 +268,13 @@ og slipp litt sommer inn. ☀️` }
       { type: "bilde", src: "assets/17-tough.jpg", tekst: "Du er heldig som har en så tøff mann." }
     ]
   },
-  18: { tittel: "", innhold: [] },
+  18: {
+    tittel: "Verdens beste telttur",
+    ikon: "⛺",
+    innhold: [
+      { type: "bilde", src: "assets/18-telttur.jpg", tekst: "TB til verdens beste telttur ⛺" }
+    ]
+  },
   19: { tittel: "", innhold: [] },
   20: { tittel: "", innhold: [] },
   21: { tittel: "", innhold: [] },
